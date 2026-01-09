@@ -1,0 +1,63 @@
+{
+  "name": "learn-the-flow",
+  "displayName": "Learn the Flow",
+  "description": "Basically the purpose of this extension is to Explain each step of code which we write in the VS code, So that we can understand the flow of code easily, and this will also generate a PDF file containing the explanation of the code flow for future reference.",
+  "author": "Mohammad Asim Adeel",
+  "contributors": [
+    "Najeeb Ullah Khan",
+    "Rida Fatima"
+  ],
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "learn-the-flow.explaincode",
+        "title": "Explain Code Flow and Generate PDF"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "learn-the-flow.explaincode",
+          "group": "navigation",
+          "when": "editorHasSelection"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Learn The Flow",
+      "properties": {
+        "learnTheFlow.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Enter your Google Gemini API Key here to enable code explanation functionality."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "pretest": "npm run lint",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "@types/vscode": "^1.108.0",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2",
+    "eslint": "^9.39.2"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "jspdf": "^4.0.0"
+  }
+}
